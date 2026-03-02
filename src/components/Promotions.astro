@@ -1,0 +1,111 @@
+---
+const promotions = [
+  {
+    title: "¡Black Friday!",
+    discount: "50% OFF",
+    description: "En alimentos premium",
+    icon: "🎉"
+  },
+  {
+    title: "Envío Gratis",
+    discount: "Gratis",
+    description: "En compras mayores a $50",
+    icon: "🚚"
+  },
+  {
+    title: "2x1",
+    discount: "2x1",
+    description: "En juguetes seleccionados",
+    icon: "🎁"
+  }
+];
+---
+
+<section class="promotions" id="promotions">
+  <div class="container">
+    <h2 class="section-title">Promociones Especiales</h2>
+    <div class="promotions-grid">
+      {promotions.map((promo) => (
+        <div class="promo-card">
+          <div class="promo-icon">{promo.icon}</div>
+          <h3>{promo.title}</h3>
+          <div class="promo-discount">{promo.discount}</div>
+          <p>{promo.description}</p>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .promotions {
+    padding: 4rem 0;
+    background: var(--color-light);
+  }
+
+  .container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 1.5rem;
+  }
+
+  .section-title {
+    text-align: center;
+    font-size: 2.5rem;
+    color: var(--color-text-dark);
+    margin-bottom: 3rem;
+  }
+
+  .promotions-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 2rem;
+  }
+
+  .promo-card {
+    background: var(--color-white);
+    padding: 2rem;
+    border-radius: 12px;
+    text-align: center;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+
+  .promo-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.15);
+  }
+
+  .promo-icon {
+    font-size: 4rem;
+    margin-bottom: 1rem;
+  }
+
+  .promo-card h3 {
+    font-size: 1.5rem;
+    color: var(--color-text-dark);
+    margin-bottom: 0.5rem;
+  }
+
+  .promo-discount {
+    font-size: 2rem;
+    font-weight: bold;
+    color: var(--color-accent);
+    margin: 1rem 0;
+  }
+
+  .promo-card p {
+    color: var(--color-text);
+    font-size: 1rem;
+  }
+
+  @media (max-width: 768px) {
+    .section-title {
+      font-size: 2rem;
+    }
+
+    .promotions-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
