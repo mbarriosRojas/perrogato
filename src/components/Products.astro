@@ -1,0 +1,189 @@
+---
+const products = [
+  {
+    name: "Alimento Premium para Perros",
+    category: "Perros",
+    price: "$45.99",
+    image: "🍖",
+    description: "Nutrición balanceada para todas las razas"
+  },
+  {
+    name: "Arena Sanitaria para Gatos",
+    category: "Gatos",
+    price: "$22.50",
+    image: "🏖️",
+    description: "Control de olores y fácil limpieza"
+  },
+  {
+    name: "Juguete Interactivo",
+    category: "Perros",
+    price: "$15.99",
+    image: "🎾",
+    description: "Mantén a tu mascota activa y feliz"
+  },
+  {
+    name: "Rascador Deluxe",
+    category: "Gatos",
+    price: "$65.00",
+    image: "🪵",
+    description: "Protege tus muebles con estilo"
+  },
+  {
+    name: "Collar Premium LED",
+    category: "Perros",
+    price: "$28.99",
+    image: "💡",
+    description: "Seguridad visible en la noche"
+  },
+  {
+    name: "Casa Acogedora",
+    category: "Gatos",
+    price: "$55.00",
+    image: "🏠",
+    description: "Refugio confortable para tu gato"
+  }
+];
+---
+
+<section class="products" id="products">
+  <div class="container">
+    <h2 class="section-title">Productos Recientes</h2>
+    <div class="products-grid">
+      {products.map((product) => (
+        <article class="product-card">
+          <div class="product-image">
+            <span class="product-icon">{product.image}</span>
+            <span class="product-category">{product.category}</span>
+          </div>
+          <div class="product-info">
+            <h3>{product.name}</h3>
+            <p>{product.description}</p>
+            <div class="product-footer">
+              <span class="product-price">{product.price}</span>
+              <button class="add-to-cart">Agregar</button>
+            </div>
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .products {
+    padding: 4rem 0;
+    background: var(--color-white);
+  }
+
+  .container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 1.5rem;
+  }
+
+  .section-title {
+    text-align: center;
+    font-size: 2.5rem;
+    color: var(--color-text-dark);
+    margin-bottom: 3rem;
+  }
+
+  .products-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+  }
+
+  .product-card {
+    background: var(--color-white);
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+
+  .product-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.15);
+  }
+
+  .product-image {
+    background: linear-gradient(135deg, var(--color-primary-light), var(--color-secondary-light));
+    padding: 3rem 2rem;
+    text-align: center;
+    position: relative;
+  }
+
+  .product-icon {
+    font-size: 5rem;
+    display: block;
+  }
+
+  .product-category {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    background: var(--color-white);
+    color: var(--color-primary);
+    padding: 0.5rem 1rem;
+    border-radius: 20px;
+    font-size: 0.875rem;
+    font-weight: bold;
+  }
+
+  .product-info {
+    padding: 1.5rem;
+  }
+
+  .product-info h3 {
+    font-size: 1.25rem;
+    color: var(--color-text-dark);
+    margin-bottom: 0.5rem;
+  }
+
+  .product-info p {
+    color: var(--color-text);
+    font-size: 0.9rem;
+    margin-bottom: 1rem;
+    line-height: 1.5;
+  }
+
+  .product-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 1rem;
+  }
+
+  .product-price {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: var(--color-primary);
+  }
+
+  .add-to-cart {
+    background: var(--color-accent);
+    color: var(--color-white);
+    border: none;
+    padding: 0.75rem 1.5rem;
+    border-radius: 25px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background 0.3s ease, transform 0.2s ease;
+  }
+
+  .add-to-cart:hover {
+    background: var(--color-accent-dark);
+    transform: scale(1.05);
+  }
+
+  @media (max-width: 768px) {
+    .section-title {
+      font-size: 2rem;
+    }
+
+    .products-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
